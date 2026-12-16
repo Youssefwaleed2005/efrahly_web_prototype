@@ -16,8 +16,11 @@ export function AppNavbar() {
   return (
     <Navbar expand="md" className="app-navbar" collapseOnSelect>
       <Container>
-        <Navbar.Brand as={Link} to="/" className="brand">
-          Efrahly<span className="brand-dot">.</span>
+        <Navbar.Brand as={Link} to="/" className="brand d-flex align-items-center gap-2">
+          <img src="/logo-icon.png" alt="" className="brand-icon" />
+          <span>
+            Efrahly<span className="brand-dot">.</span>
+          </span>
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="main-nav" />
         <Navbar.Collapse id="main-nav">
