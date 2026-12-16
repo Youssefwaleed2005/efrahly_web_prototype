@@ -51,7 +51,7 @@ export function LandingPage() {
                 <InvitationDesign
                   template={sampleTemplate}
                   content={{
-                    coupleNames: "Salma & Omar",
+                    coupleNames: "Layla & Adam",
                     date: "2027-06-12T19:00",
                     venue: "The Nile Garden, Cairo",
                     message: "",

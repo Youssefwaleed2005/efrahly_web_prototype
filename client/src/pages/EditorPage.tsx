@@ -189,7 +189,7 @@ export function EditorPage() {
                     value={form.coupleNames}
                     onChange={(e) => update("coupleNames", e.target.value)}
                     isInvalid={!!errors.coupleNames}
-                    placeholder="e.g. Salma & Omar"
+                    placeholder="e.g. Layla & Adam"
                   />
                   <Form.Control.Feedback type="invalid">{errors.coupleNames}</Form.Control.Feedback>
                 </Form.Group>
