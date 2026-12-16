@@ -1,111 +1,405 @@
+/* ===== App theme (on top of Bootstrap) ===== */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --brand: #7a2e4d;
+  --brand-dark: #5e2239;
+  --brand-soft: #f6e9ee;
+  --page-bg: #faf7f4;
+  --ink: #2a2025;
+  --bs-body-font-family: "DM Sans", system-ui, sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--page-bg);
+  --bs-link-color: var(--brand);
+  --bs-link-color-rgb: 122, 46, 77;
+  --bs-link-hover-color: var(--brand-dark);
+  --bs-link-hover-color-rgb: 94, 34, 57;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Use the brand color for Bootstrap's "primary" buttons */
+.btn-primary {
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-disabled-bg: var(--brand);
+  --bs-btn-disabled-border-color: var(--brand);
+  --bs-btn-focus-shadow-rgb: 122, 46, 77;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-bg: var(--brand-dark);
+  --bs-btn-active-border-color: var(--brand-dark);
+  --bs-btn-focus-shadow-rgb: 122, 46, 77;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #c896a9;
+  box-shadow: 0 0 0 0.2rem rgba(122, 46, 77, 0.15);
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
+/* ===== Layout ===== */
+.app-shell {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
+}
+.app-main {
+  flex: 1;
+}
+.app-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid #eee3e6;
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+.app-navbar .nav-link.active {
+  color: var(--brand);
+  font-weight: 600;
+}
+.brand {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--brand) !important;
+}
+.brand-dot {
+  color: #d4a373;
+}
+.app-footer {
+  border-top: 1px solid #eee3e6;
+  padding: 1.25rem 0;
+  font-size: 0.875rem;
+  color: #7c6f74;
+  background: #fff;
+}
+.app-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.app-footer a:hover {
+  color: var(--brand);
 }
 
-body {
-  margin: 0;
+/* ===== Shared text styles ===== */
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--brand);
+}
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* ===== Landing ===== */
+.hero {
+  padding: 4rem 0 3rem;
+  background: radial-gradient(circle at 85% 20%, var(--brand-soft), transparent 55%);
 }
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+.hero-text {
+  font-size: 1.125rem;
+  color: #6b5d63;
+  max-width: 34rem;
+  margin-bottom: 2rem;
 }
-p {
-  margin: 0;
+.hero-preview {
+  max-width: 440px;
+  margin: 0 auto;
+  transform: rotate(-2deg);
+  box-shadow: 0 24px 60px rgba(90, 40, 60, 0.18);
+  border-radius: 12px;
+  overflow: hidden;
 }
-
-code,
-.counter {
-  font-family: var(--mono);
+.step-card {
+  background: #fff;
+  border: 1px solid #efe5e8;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+.step-number {
   display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+/* ===== Cards & forms ===== */
+.form-card,
+.dash-card,
+.template-card {
+  border: 1px solid #efe5e8;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(60, 30, 40, 0.05);
+  background: #fff;
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+.thanks-card {
+  width: 100%;
+  max-width: 560px;
+}
+.thanks-icon {
+  font-size: 3rem;
+}
+.plan-muted {
+  opacity: 0.75;
+}
+
+/* ===== Template gallery ===== */
+.template-card {
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.template-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 36px rgba(60, 30, 40, 0.12);
+}
+/* Shows a full-size invitation scaled down inside a fixed-height box */
+.template-thumb {
+  height: 260px; /* = 520px invitation height × 0.5 scale */
+  overflow: hidden;
+  position: relative;
+  background: #f3eef0;
+  border-bottom: 1px solid #efe5e8;
+}
+.template-thumb-inner {
+  width: 200%;
+  transform: scale(0.5);
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+/* ===== Editor ===== */
+.template-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.template-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e2d6da;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem 0.35rem 0.4rem;
+  font-size: 0.875rem;
+  transition: border-color 0.15s ease;
+}
+.template-chip:hover {
+  border-color: var(--brand);
+}
+.template-chip.active {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  font-weight: 600;
+}
+.template-chip-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.template-chip-swatch span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+.form-control-color {
+  width: 3.5rem;
+}
+.editor-preview {
+  position: sticky;
+  top: 5.5rem;
+}
+.editor-preview .inv,
+.invitation-live .inv {
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(60, 30, 40, 0.12);
+}
+
+/* ===== Dashboard ===== */
+.dash-card {
+  overflow: hidden;
+  position: relative;
+}
+.dash-card-accent {
+  height: 5px;
+}
+.stat-box {
+  background: #faf6f7;
+  border: 1px solid #f0e6e9;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  height: 100%;
+}
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: #7c6f74;
+}
+
+/* ===== Invitation designs ===== */
+.inv {
+  width: 100%;
+  min-height: 520px;
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.15rem;
+  word-wrap: break-word;
+}
+.inv-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  font-family: "DM Sans", sans-serif;
+  margin-bottom: 1.5rem;
+  opacity: 0.85;
+}
+.inv-lead {
+  font-style: italic;
+  margin-bottom: 1.25rem;
+}
+.inv-divider {
+  width: 60px;
+  height: 2px;
+  margin: 0 auto 1.25rem;
+}
+.inv-date {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.inv-time {
+  margin-bottom: 0.75rem;
+}
+.inv-venue {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.95rem;
+  font-family: "DM Sans", sans-serif;
+  margin-bottom: 0;
+}
+.inv-message {
+  margin-top: 1.75rem;
+  margin-bottom: 0;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* Classic layout */
+.inv-classic {
+  justify-content: center;
+}
+.inv-classic-frame {
+  border: 2px solid;
+  outline: 1px solid currentColor;
+  outline-offset: -10px;
+  padding: 3rem 1.75rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.inv-classic-names {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+/* Modern layout */
+.inv-modern {
+  text-align: left;
+  justify-content: center;
+  padding: 3rem 2.5rem;
+  position: relative;
+}
+.inv-modern-bar {
+  width: 48px;
+  height: 4px;
+  margin-bottom: 1.5rem;
+}
+.inv-modern-names {
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 2rem;
+}
+.inv-modern-date {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.inv-modern-dot {
+  opacity: 0.6;
+}
+.inv-modern-details {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ===== Small screens ===== */
+@media (max-width: 575.98px) {
+  .hero {
+    padding: 2.5rem 0 2rem;
+  }
+  .hero-preview {
+    transform: none;
+  }
+  .inv {
+    min-height: 460px;
+    padding: 1.25rem;
+  }
+  .inv-classic-frame {
+    padding: 2.25rem 1rem;
+  }
+  .inv-modern {
+    padding: 2.25rem 1.5rem;
+  }
+}
+@media (max-width: 991.98px) {
+  .editor-preview {
+    position: static;
+  }
 }

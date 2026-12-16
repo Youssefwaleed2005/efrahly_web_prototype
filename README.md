@@ -45,6 +45,33 @@ npm run dev
 
 Open the URL printed by Vite (usually http://localhost:5173).
 
+## Pages
+
+| Route | Page | Owner |
+|---|---|---|
+| `/` | Landing | Person B |
+| `/templates` | Template gallery | Person B |
+| `/i/:slug` | Live invitation + RSVP form | Person B |
+| `/i/:slug/thanks` | RSVP thank-you | Person B |
+| `/signup` | Sign up (form) | Person A |
+| `/login` | Log in (form) | Person A |
+| `/editor` | Invitation editor with live preview (form) | Person A |
+| `/dashboard` | My invitations + RSVP stats | Person A |
+| `/about` | About / pricing | Person A |
+
+## API
+
+| Method | Route | Purpose |
+|---|---|---|
+| POST | `/api/users/register` | Create account (password hashed with bcrypt) |
+| POST | `/api/users/login` | Log in |
+| GET | `/api/templates` | List built-in templates |
+| POST | `/api/invitations` | Create invitation, generates the link slug |
+| GET | `/api/invitations?userId=` | Host's invitations |
+| GET | `/api/invitations/slug/:slug` | Public invitation |
+| GET | `/api/invitations/:id/responses` | RSVPs for one invitation |
+| POST | `/api/responses` | Submit RSVP |
+
 ## Team
 
 | Member | Responsibilities |
