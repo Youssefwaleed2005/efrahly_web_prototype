@@ -3,22 +3,22 @@ import type { FormEvent } from "react";
 import { Alert, Button, Card, Col, Container, Form, Row } from "react-bootstrap";
 import { useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
+import { Countdown } from "../components/Countdown";
 import { InvitationDesign } from "../components/invitation/InvitationDesign";
+import { VenueMap } from "../components/map/VenueMap";
 import { ErrorMessage, Loading } from "../components/StatusMessages";
-import { MEAL_CHOICES } from "../types";
 import type { Invitation } from "../types";
 
 interface RsvpForm {
   guestName: string;
   attending: "" | "yes" | "no";
   guestCount: string;
-  mealChoice: string;
   message: string;
 }
 
 type FormErrors = Partial<Record<keyof RsvpForm, string>>;
 
-const emptyForm: RsvpForm = { guestName: "", attending: "", guestCount: "1", mealChoice: "", message: "" };
+const emptyForm: RsvpForm = { guestName: "", attending: "", guestCount: "1", message: "" };
 
 // Client-side validation (the server checks the same rules again).
 function validate(form: RsvpForm): FormErrors {
@@ -31,7 +31,6 @@ function validate(form: RsvpForm): FormErrors {
     if (!Number.isInteger(count) || count < 1 || count > 10) {
       errors.guestCount = "Number of guests must be between 1 and 10.";
     }
-    if (!form.mealChoice) errors.mealChoice = "Please choose a meal.";
   }
   if (form.message.length > 300) errors.message = "Message must be under 300 characters.";
   return errors;
@@ -81,7 +80,6 @@ export function InvitationPage() {
         guestName: form.guestName.trim(),
         attending,
         guestCount: attending ? Number(form.guestCount) : 0,
-        mealChoice: attending ? form.mealChoice : null,
         message: form.message.trim(),
       });
       navigate(`/i/${slug}/thanks`, {
@@ -115,6 +113,8 @@ export function InvitationPage() {
               content={invitation}
             />
           </div>
+          <Countdown date={invitation.date} color={accent} />
+          <VenueMap venue={invitation.venue} location={invitation.location} color={accent} />
         </Col>
 
         <Col lg={5}>
@@ -159,7 +159,7 @@ export function InvitationPage() {
 
                 {form.attending === "yes" && (
                   <Row className="g-3 mb-3">
-                    <Col sm={5}>
+                    <Col sm={6}>
                       <Form.Group controlId="guestCount">
                         <Form.Label>Number of guests</Form.Label>
                         <Form.Control
@@ -171,24 +171,6 @@ export function InvitationPage() {
                           isInvalid={!!errors.guestCount}
                         />
                         <Form.Control.Feedback type="invalid">{errors.guestCount}</Form.Control.Feedback>
-                      </Form.Group>
-                    </Col>
-                    <Col sm={7}>
-                      <Form.Group controlId="mealChoice">
-                        <Form.Label>Meal</Form.Label>
-                        <Form.Select
-                          value={form.mealChoice}
-                          onChange={(e) => update("mealChoice", e.target.value)}
-                          isInvalid={!!errors.mealChoice}
-                        >
-                          <option value="">Choose…</option>
-                          {MEAL_CHOICES.map((m) => (
-                            <option key={m} value={m}>
-                              {m}
-                            </option>
-                          ))}
-                        </Form.Select>
-                        <Form.Control.Feedback type="invalid">{errors.mealChoice}</Form.Control.Feedback>
                       </Form.Group>
                     </Col>
                   </Row>

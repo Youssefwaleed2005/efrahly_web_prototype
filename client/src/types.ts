@@ -16,9 +16,14 @@ export interface Template {
   _id: string;
   name: string;
   description: string;
-  layout: "classic" | "modern";
+  layout: "classic" | "modern" | "floral" | "arch";
   previewImage: string | null;
   styles: TemplateStyles;
+}
+
+export interface MapLocation {
+  lat: number;
+  lng: number;
 }
 
 export interface Invitation {
@@ -30,13 +35,12 @@ export interface Invitation {
   coupleNames: string;
   date: string;
   venue: string;
+  location?: MapLocation; // optional pin chosen on the map
   message: string;
   slug: string;
   createdAt: string;
 }
 
-export type MealChoice = "Chicken" | "Beef" | "Fish" | "Vegetarian";
-export const MEAL_CHOICES: MealChoice[] = ["Chicken", "Beef", "Fish", "Vegetarian"];
 
 export interface RsvpResponse {
   _id: string;
@@ -44,7 +48,6 @@ export interface RsvpResponse {
   guestName: string;
   attending: boolean;
   guestCount: number;
-  mealChoice: MealChoice | null;
   message: string;
   createdAt: string;
 }
@@ -55,4 +58,10 @@ export interface InvitationContent {
   date: string;
   venue: string;
   message: string;
+}
+
+// One message in the AI assistant chat
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
 }

@@ -5,9 +5,13 @@ import { Invitation } from "../models/Invitation.js";
 import { Template } from "../models/Template.js";
 import { User } from "../models/User.js";
 import { RsvpResponse } from "../models/RsvpResponse.js";
-import { isHexColor, isNonEmptyString } from "../validation.js";
+import { isHexColor, isNonEmptyString, isValidLocation } from "../validation.js";
 
 const router = Router();
+
+// Free plan: how many invitations one account can create.
+// Set FREE_INVITATION_LIMIT in server/.env (e.g. 100 while testing); default is 1.
+const FREE_INVITATION_LIMIT = Number(process.env.FREE_INVITATION_LIMIT) || 1;
 
 // Random 8-character id for the public link, e.g. /i/3f9a1c2b
 function makeSlug() {
@@ -15,12 +19,19 @@ function makeSlug() {
 }
 
 // POST /api/invitations  → create an invitation
-// { userId, templateId, coupleNames, date, venue, message?, styleOverrides? }
+// { userId, templateId, coupleNames, date, venue, location?, message?, styleOverrides? }
 router.post("/", async (req, res) => {
-  const { userId, templateId, coupleNames, date, venue, message, styleOverrides } = req.body ?? {};
+  const { userId, templateId, coupleNames, date, venue, location, message, styleOverrides } = req.body ?? {};
 
   if (!isValidObjectId(userId) || !(await User.exists({ _id: userId }))) {
     return res.status(400).json({ error: "You must be logged in to create an invitation" });
+  }
+  // The server enforces the plan limit, so it can't be skipped from the browser.
+  const alreadyCreated = await Invitation.countDocuments({ userId });
+  if (alreadyCreated >= FREE_INVITATION_LIMIT) {
+    return res.status(403).json({
+      error: `The Free plan includes ${FREE_INVITATION_LIMIT} invitation${FREE_INVITATION_LIMIT === 1 ? "" : "s"}. Premium (unlimited) is coming soon.`,
+    });
   }
   if (!isValidObjectId(templateId) || !(await Template.exists({ _id: templateId }))) {
     return res.status(400).json({ error: "Please choose a template" });
@@ -38,6 +49,10 @@ router.post("/", async (req, res) => {
   if (weddingDate.getTime() < Date.now()) {
     return res.status(400).json({ error: "The wedding date must be in the future" });
   }
+  // The map pin is optional, but if it is sent it must be a real position
+  if (location !== undefined && location !== null && !isValidLocation(location)) {
+    return res.status(400).json({ error: "Invalid map location" });
+  }
   const primaryColor = styleOverrides?.primaryColor;
   if (primaryColor !== undefined && !isHexColor(primaryColor)) {
     return res.status(400).json({ error: "Invalid color" });
@@ -53,6 +68,7 @@ router.post("/", async (req, res) => {
     coupleNames,
     date: weddingDate,
     venue,
+    location: location ?? undefined,
     message: typeof message === "string" ? message : "",
     styleOverrides: primaryColor ? { primaryColor } : {},
     slug,

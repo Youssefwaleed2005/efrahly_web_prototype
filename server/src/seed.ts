@@ -30,6 +30,30 @@ const templates = [
     layout: "modern",
     styles: { primaryColor: "#5b7553", fontHeading: "Cormorant Garamond", background: "#f4f6f1" },
   },
+  {
+    name: "Blush Botanical",
+    description: "Leafy branches and flowing script on a soft blush card.",
+    layout: "floral",
+    styles: { primaryColor: "#c06c84", fontHeading: "Parisienne", background: "#fdf1f3" },
+  },
+  {
+    name: "Olive Grove",
+    description: "Olive branches and calm greens for garden and outdoor weddings.",
+    layout: "floral",
+    styles: { primaryColor: "#6b7a3c", fontHeading: "Great Vibes", background: "#f8f6ec" },
+  },
+  {
+    name: "Terracotta Arch",
+    description: "A warm boutique arch, inspired by desert and Mediterranean venues.",
+    layout: "arch",
+    styles: { primaryColor: "#b85c38", fontHeading: "Cinzel", background: "#fbf3ea" },
+  },
+  {
+    name: "Emerald Night",
+    description: "Gold details inside an arch on deep emerald, for evening celebrations.",
+    layout: "arch",
+    styles: { primaryColor: "#d8b45c", fontHeading: "Playfair Display", background: "#123d33" },
+  },
 ];
 
 async function seed() {

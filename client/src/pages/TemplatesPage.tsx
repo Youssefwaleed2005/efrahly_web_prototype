@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Badge, Card, Col, Container, Row } from "react-bootstrap";
+import { Badge, Button, Card, Col, Container, Row } from "react-bootstrap";
 import { api } from "../api";
 import { InvitationDesign } from "../components/invitation/InvitationDesign";
 import { ErrorMessage, Loading } from "../components/StatusMessages";
@@ -18,6 +18,8 @@ export function TemplatesPage() {
   const [templates, setTemplates] = useState<Template[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  // Which style is selected in the filter bar ("all" = show every design)
+  const [filter, setFilter] = useState("all");
 
   useEffect(() => {
     api
@@ -26,6 +28,10 @@ export function TemplatesPage() {
       .catch((err: Error) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
+
+  // Build the filter buttons from the layouts that actually exist, e.g. ["classic", "modern", ...]
+  const layouts = [...new Set(templates.map((t) => t.layout))];
+  const shown = filter === "all" ? templates : templates.filter((t) => t.layout === filter);
 
   return (
     <Container className="py-5">
@@ -43,8 +49,28 @@ export function TemplatesPage() {
         </p>
       )}
 
+      {templates.length > 0 && (
+        <div className="gallery-filter mb-4" role="group" aria-label="Filter designs by style">
+          {["all", ...layouts].map((l) => (
+            <Button
+              key={l}
+              size="sm"
+              variant={filter === l ? "primary" : "outline-secondary"}
+              className="text-capitalize rounded-pill px-3"
+              onClick={() => setFilter(l)}
+              aria-pressed={filter === l}
+            >
+              {l === "all" ? "All designs" : l}
+              <span className="gallery-filter-count">
+                {l === "all" ? templates.length : templates.filter((t) => t.layout === l).length}
+              </span>
+            </Button>
+          ))}
+        </div>
+      )}
+
       <Row xs={1} md={2} xl={4} className="g-4">
-        {templates.map((t) => (
+        {shown.map((t) => (
           <Col key={t._id}>
             <Card className="template-card h-100">
               <div className="template-thumb">

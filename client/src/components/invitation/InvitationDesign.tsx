@@ -1,5 +1,7 @@
 import type { InvitationContent, Template } from "../../types";
+import { ArchLayout } from "./ArchLayout";
 import { ClassicLayout } from "./ClassicLayout";
+import { FloralLayout } from "./FloralLayout";
 import { ModernLayout } from "./ModernLayout";
 import { resolveStyles } from "./styleUtils";
 
@@ -17,6 +19,10 @@ export function InvitationDesign({ template, styleOverrides, content }: Props) {
   switch (template.layout) {
     case "modern":
       return <ModernLayout styles={styles} content={content} />;
+    case "floral":
+      return <FloralLayout styles={styles} content={content} />;
+    case "arch":
+      return <ArchLayout styles={styles} content={content} />;
     case "classic":
     default:
       return <ClassicLayout styles={styles} content={content} />;

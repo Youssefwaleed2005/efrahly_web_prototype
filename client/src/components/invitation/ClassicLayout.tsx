@@ -13,6 +13,10 @@ export function ClassicLayout({ styles, content }: Props) {
   return (
     <div className="inv inv-classic" style={{ background: styles.background, color: text }}>
       <div className="inv-classic-frame" style={{ borderColor: styles.primaryColor }}>
+        {/* Small ornamental corners inside the frame */}
+        {["tl", "tr", "bl", "br"].map((c) => (
+          <span key={c} className={`inv-corner ${c}`} style={{ borderColor: styles.primaryColor }} />
+        ))}
         <p className="inv-eyebrow">Together with their families</p>
 
         <h1
@@ -24,7 +28,9 @@ export function ClassicLayout({ styles, content }: Props) {
 
         <p className="inv-lead">request the pleasure of your company at their wedding</p>
 
-        <div className="inv-divider" style={{ background: styles.primaryColor }} />
+        <div className="inv-ornament" style={{ color: styles.primaryColor }}>
+          <span /> ❦ <span />
+        </div>
 
         <p className="inv-date">{content.date ? formatLongDate(content.date) : "Your wedding date"}</p>
         {content.date && <p className="inv-time">at {formatTime(content.date)}</p>}

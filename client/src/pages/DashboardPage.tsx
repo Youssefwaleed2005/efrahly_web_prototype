@@ -87,7 +87,6 @@ function InvitationCard({ item }: { item: InvitationWithResponses }) {
                       <th>Guest</th>
                       <th>Status</th>
                       <th>Guests</th>
-                      <th>Meal</th>
                       <th>Message</th>
                     </tr>
                   </thead>
@@ -101,7 +100,6 @@ function InvitationCard({ item }: { item: InvitationWithResponses }) {
                           </Badge>
                         </td>
                         <td>{r.attending ? r.guestCount : "–"}</td>
-                        <td>{r.mealChoice ?? "–"}</td>
                         <td className="text-muted small">{r.message || "–"}</td>
                       </tr>
                     ))}

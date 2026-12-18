@@ -12,9 +12,20 @@ export function ModernLayout({ styles, content }: Props) {
   const d = content.date ? new Date(content.date) : null;
   const valid = d && !Number.isNaN(d.getTime());
   const pad = (n: number) => String(n).padStart(2, "0");
+  // "Layla & Adam" -> "L&A", shown very large and faint behind the text
+  const initials = (content.coupleNames || "")
+    .split(/\s*&\s*/)
+    .map((name) => name.trim()[0] ?? "")
+    .filter(Boolean)
+    .join("&");
 
   return (
     <div className="inv inv-modern" style={{ background: styles.background, color: text }}>
+      {initials && (
+        <span className="inv-modern-monogram" style={{ color: styles.primaryColor }} aria-hidden="true">
+          {initials}
+        </span>
+      )}
       <div className="inv-modern-bar" style={{ background: styles.primaryColor }} />
 
       <p className="inv-eyebrow" style={{ color: styles.primaryColor }}>

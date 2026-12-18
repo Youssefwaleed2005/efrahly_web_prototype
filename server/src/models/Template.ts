@@ -5,8 +5,8 @@ const templateSchema = new Schema(
   {
     name: { type: String, required: true },
     description: { type: String, default: "" },
-    // Which React component renders it: "classic" or "modern"
-    layout: { type: String, required: true, enum: ["classic", "modern"] },
+    // Which React component renders it: "classic", "modern", "floral" or "arch"
+    layout: { type: String, required: true, enum: ["classic", "modern", "floral", "arch"] },
     previewImage: { type: String, default: null },
     styles: {
       primaryColor: { type: String, required: true },

@@ -5,6 +5,7 @@ import usersRouter from "./routes/users.js";
 import templatesRouter from "./routes/templates.js";
 import invitationsRouter from "./routes/invitations.js";
 import responsesRouter from "./routes/responses.js";
+import assistantRouter from "./routes/assistant.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use("/api/users", usersRouter);
 app.use("/api/templates", templatesRouter);
 app.use("/api/invitations", invitationsRouter);
 app.use("/api/responses", responsesRouter);
+app.use("/api/assistant", assistantRouter);
 
 // Unknown API route
 app.use((_req, res) => {

@@ -6,6 +6,14 @@ This is a university Web Programming project and a **prototype**: it implements 
 
 > create invitation → share link → guest RSVPs → host sees response on dashboard
 
+## Features
+
+- Template gallery with a style filter (Classic, Modern, Floral, Arch), 8 designs
+- Invitation editor with live preview, accent color and a **map picker** for the venue (search or click to drop a pin)
+- Public invitation page with a **live countdown**, the **venue map** and **Open in Google Maps / Get directions** buttons
+- RSVP form with validation, and a dashboard with totals
+- **AI assistant** (chat bubble) powered by a local Ollama model: recommends designs and answers questions about invitations
+
 ## Tech stack
 
 | Part | Technology |
@@ -13,6 +21,8 @@ This is a university Web Programming project and a **prototype**: it implements 
 | Frontend | React + TypeScript (Vite), React Router, Bootstrap |
 | Backend | Node.js + Express + TypeScript |
 | Database | MongoDB Atlas + Mongoose |
+| Maps | Leaflet + OpenStreetMap (free, no API key) |
+| AI assistant | Ollama running locally (`llama3.2`) |
 
 ## Project structure
 
@@ -44,6 +54,12 @@ npm run dev
 ```
 
 Open the URL printed by Vite (usually http://localhost:5173).
+
+### 3. AI assistant (optional)
+
+Install [Ollama](https://ollama.com), then run `ollama pull llama3.2` once. Ollama runs in the background,
+and the server talks to it at `http://localhost:11434`. Without it, the rest of the site works normally
+and the chat shows an "assistant is offline" message.
 
 ## Pages
 
@@ -84,3 +100,4 @@ Open the URL printed by Vite (usually http://localhost:5173).
 - Templates are predefined seed data.
 - Login checks a hashed password, but other API routes are not protected (no tokens/sessions).
 - Sharing is a copy-link button; no email, payments, or drag-and-drop editor.
+- The AI assistant only works on a computer where Ollama is running.

@@ -7,8 +7,9 @@ import { useAuth } from "../auth/AuthContext";
 import { CopyLinkButton } from "../components/CopyLinkButton";
 import { invitationUrl } from "../links";
 import { InvitationDesign } from "../components/invitation/InvitationDesign";
+import { LocationPicker } from "../components/map/LocationPicker";
 import { ErrorMessage, Loading } from "../components/StatusMessages";
-import type { Invitation, Template } from "../types";
+import type { Invitation, MapLocation, Template } from "../types";
 import { LinkButton } from "../components/LinkButton";
 
 interface EditorForm {
@@ -50,6 +51,8 @@ export function EditorPage() {
     message: "",
     primaryColor: "",
   });
+  // Map pin for the venue (optional). Kept outside `form` because it's not a text field.
+  const [venueLocation, setVenueLocation] = useState<MapLocation | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -92,6 +95,7 @@ export function EditorPage() {
         coupleNames: form.coupleNames.trim(),
         date: new Date(form.date).toISOString(),
         venue: form.venue.trim(),
+        location: venueLocation ?? undefined,
         message: form.message.trim(),
         styleOverrides: form.primaryColor ? { primaryColor: form.primaryColor } : {},
       });
@@ -214,6 +218,21 @@ export function EditorPage() {
                     placeholder="e.g. The Nile Garden, Cairo"
                   />
                   <Form.Control.Feedback type="invalid">{errors.venue}</Form.Control.Feedback>
+                </Form.Group>
+
+                <Form.Group className="mb-3">
+                  <Form.Label>
+                    Venue on the map <span className="text-muted">(optional)</span>
+                  </Form.Label>
+                  <LocationPicker
+                    value={venueLocation}
+                    onChange={setVenueLocation}
+                    // If the venue field is still empty, fill it with the place's name
+                    onPlaceName={(name) => {
+                      if (!form.venue.trim()) update("venue", name);
+                    }}
+                    color={form.primaryColor || templateColor}
+                  />
                 </Form.Group>
 
                 <Form.Group className="mb-3" controlId="message">

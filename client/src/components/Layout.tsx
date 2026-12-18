@@ -1,11 +1,15 @@
 import { Container } from "react-bootstrap";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { AppNavbar } from "./AppNavbar";
+import { AssistantWidget } from "./AssistantWidget";
 
 const YEAR = new Date().getFullYear();
 
 // Wraps every page: navbar on top, page content in the middle, footer at the bottom.
 export function Layout() {
+  // Guests opening an invitation (/i/...) don't need the AI chat, so hide it there
+  const isGuestPage = useLocation().pathname.startsWith("/i/");
+
   return (
     <div className="app-shell">
       <AppNavbar />
@@ -21,6 +25,7 @@ export function Layout() {
           </span>
         </Container>
       </footer>
+      {!isGuestPage && <AssistantWidget />}
     </div>
   );
 }
